@@ -126,9 +126,9 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
 <div id="idbar"></div>
 </div>
 <div id="cam"><video id="vid" playsinline muted></video></div>
-<div id="foot"><span>Jempol = pilih/lanjut</span><span>Telunjuk = arahkan</span><span>Telapak = menu</span><span>Kepalan = jeda</span><span id="heard">Suara: —</span></div>
+<div id="foot"><span>Tangan kanan = A</span><span>Tangan kiri = B</span><span>Dua tangan = C</span><span>Kepalan terangkat = D</span><span id="heard">Suara: —</span></div>
 <div id="cursor"><em id="cl"></em></div>
-<div id="pause"><div><h2>Permainan dijeda</h2><p style="margin:0">Ucapkan <b>"Lanjut"</b>, acungkan jempol, atau sentuh tombol.</p><button class="btn" data-act="resume">Lanjut</button></div></div>
+<div id="pause"><div><h2>Permainan dijeda</h2><p style="margin:0">Ucapkan <b>"Lanjut"</b>, angkat tangan, atau sentuh tombol.</p><button class="btn" data-act="resume">Lanjut</button></div></div>
 <canvas id="fx"></canvas>
 <script>
 /* ---------- dekorasi ---------- */
@@ -202,7 +202,7 @@ function screenIntro(){S.st='intro';S.pinOk=false;S.timerOn=false;refreshBar();d
  P(`${idBlock(.9)}<h1>ACCOUNTING CUTIE<small>The Little World of Accounting</small></h1>
  <p style="margin:0;text-align:center;font-weight:500">5 level • sekitar 5 menit • bisa dimainkan tanpa menyentuh layar</p>
  <button class="btn" data-act="start">Mulai Permainan</button>
- ${cmds(['Ucapkan "Mulai permainan"','Acungkan jempol','Atau sentuh tombol'])}
+ ${cmds(['Ucapkan "Mulai permainan"','Angkat tangan','Atau sentuh tombol'])}
  <div class="row"><button class="btn alt sm" data-act="ident">Identitas &amp; Tim</button><button class="btn alt sm" data-act="about">Tentang Game</button></div>
  <button class="btn alt" data-act="perm" id="bPerm" style="font-size:15px;padding:8px 18px;display:none">Aktifkan kamera &amp; mikrofon</button>
  <div id="permNote" style="text-align:center;font-size:13px;font-weight:500"></div>`);updNote()}
@@ -215,7 +215,7 @@ function showQ(){const L=LV[S.lv],q=L.q[S.qi];S.st='play';S.lock=false;const let
  const dots=L.q.map((_,i)=>`<i class="${i<S.qi?'d':i===S.qi?'c':''}"></i>`).join('');
  const boss=S.lv===0?`<div class="boss"><span>Kabut Bingung</span><span class="hp">${[0,1,2].map(i=>i<S.hp?'♥':'<b>♡</b>').join('')}</span></div>`:'';
  const card=q.card?`<div class="card ${S.lv===3||S.lv===4?'tx':''}">${q.card}</div>`:'';
- say(S.lv===2?'Debit atau Kredit? Pilih cepat!':'Pilih jawabanmu: arahkan telunjuk lalu jempol, atau ucapkan "Pilih A".');
+ say(S.lv===2?'Debit atau Kredit? Pilih cepat!':'Angkat tangan kanan = A, kiri = B, dua tangan = C, kepalan = D. Tahan sebentar ya!');
  P(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="tag">${L.g}</span><div class="prog">${dots}</div></div>${boss}${card}<h2>${q.t}</h2>
  <div class="opts">${q.o.map((o,i)=>`<button class="opt" data-act="pick" data-i="${i}"><span class="L">${letters[i]}</span><span>${o}</span></button>`).join('')}</div>`)}
 function choose(i){if(S.st!=='play'||S.lock||S.paused)return;const L=LV[S.lv],q=L.q[S.qi];if(i>=q.o.length)return;S.lock=true;S.tot++;
@@ -229,7 +229,7 @@ function choose(i){if(S.st!=='play'||S.lock||S.paused)return;const L=LV[S.lv],q=
  const boss=S.lv===0?`<div class="boss"><span>Kabut Bingung</span><span class="hp">${[0,1,2].map(k=>k<S.hp?'♥':'<b>♡</b>').join('')}</span></div>`:'';
  P(`<div class="prog">${dots}</div>${boss}<div class="res ${ok?'ok':'no'}">${ok?'Benar! +10 koin':'Belum tepat'}</div>
  ${ok?'':`<div class="card tx">Jawaban benar: ${'ABCD'[q.a]}. ${q.o[q.a]}</div>`}
- <div class="expl"><b>Catatan Bubu:</b> ${q.e}</div><button class="btn" data-act="next">${last?'Selesai level':'Lanjut'}</button>${cmds(['Ucapkan "Lanjut"','Atau acungkan jempol'])}`)},900)}
+ <div class="expl"><b>Catatan Bubu:</b> ${q.e}</div><button class="btn" data-act="next">${last?'Selesai level':'Lanjut'}</button>${cmds(['Ucapkan "Lanjut"','Atau angkat tangan'])}`)},900)}
 function next(){if(S.paused)return;
  if(S.st==='fb'){const L=LV[S.lv];if(S.qi<L.q.length-1){S.qi++;showQ()}else lvEnd()}
  else if(S.st==='lvintro'){clearTimeout(lvIntro.t);showQ()}
@@ -240,13 +240,13 @@ function lvEnd(){S.st='lvend';const L=LV[S.lv],r=S.lvOk/L.q.length,st=r>=1?3:r>=
  P(`<span class="tag">Level ${S.lv+1} selesai</span><h1>${L.n}</h1><div class="stars">${[1,2,3].map(i=>`<b class="${i<=st?'on':''}">★</b>`).join('')}</div>
  <div class="stat"><div>Benar ${S.lvOk}/${L.q.length}</div><div>+${S.lvCoins} koin</div></div>
  <div class="card tx">Hadiah baru: ${cost.n}! Strawi memakainya sekarang.</div>
- <div class="row"><button class="btn" data-act="next">${S.lv<4?'Level berikutnya':'Lihat hasil akhir'}</button><button class="btn alt" data-act="repeat">Ulangi level</button></div>${cmds(['"Lanjut"','"Ulangi"','Jempol = lanjut'])}`)}
+ <div class="row"><button class="btn" data-act="next">${S.lv<4?'Level berikutnya':'Lihat hasil akhir'}</button><button class="btn alt" data-act="repeat">Ulangi level</button></div>${cmds(['"Lanjut"','"Ulangi"','Angkat tangan = lanjut'])}`)}
 function final(){S.st='final';S.timerOn=false;const pct=Math.round(S.ok/Math.max(1,S.tot)*100),win=pct>=70;react('win');confetti(win?300:100);setTimeout(()=>win&&confetti(200),900);tone([[523,.15],[659,.15],[784,.15],[1047,.15],[1319,.4]]);
  say(win?'Kamu Accounting Master! Hore!!':'Hampir jadi Master! Ulangi lagi yuk!');setComp('momo');
  P(`${idBlock(.7)}<div class="badge ${win?'':'lockd'}"><div>★</div>ACCOUNTING<br>MASTER</div><h2 style="text-align:center">${win?'Selamat, badge Accounting Master milikmu!':'Capai 70% benar untuk meraih badge Master'}</h2>
  <div class="stat"><div>Benar ${S.ok}/${S.tot} (${pct}%)</div><div>${S.coins} koin</div><div>${S.stars}/15 bintang</div></div>
  <div class="wardrobe">${COSTUMES.map(c=>`<span class="${c.lv<=S.unlocked?'':'lock'}">${c.n}</span>`).join('')}</div>
- <div class="row"><button class="btn" data-act="repeat">Main lagi</button><button class="btn alt" data-act="menu">Menu</button></div>${cmds(['"Ulangi" = main lagi','Telapak terbuka = menu'])}`)}
+ <div class="row"><button class="btn" data-act="repeat">Main lagi</button><button class="btn alt" data-act="menu">Menu</button></div>${cmds(['"Ulangi" = main lagi','Ucapkan "menu"'])}`)}
 
 /* ---------- identitas & profil tim ---------- */
 const IDKEY='accountingCutieIdentity';const IDDEF={logo:null,size:90,x:0,y:0,team:'',members:'',kelas:'',school:''};
@@ -340,28 +340,28 @@ async function initMedia(retry){
  else{M.cam='off';updStatus()}
  micDead=false;initVoice()}
 async function initHands(){if(hl)return;try{const mod=await import(CDN+'/vision_bundle.mjs');const fs=await mod.FilesetResolver.forVisionTasks(CDN+'/wasm');
-  const mk=d=>mod.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numHands:1});
+  const mk=d=>mod.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numHands:2});
   try{hl=await mk('GPU')}catch(e){hl=await mk('CPU')}loop()}catch(e){console.warn('hand',e);M.cam='off';updStatus();$('#cam').style.display='none'}}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function classify(l){const w=l[0],s=dist(l[0],l[9]),ext=(t,p)=>dist(l[t],w)>dist(l[p],w)*1.12;
- const ix=ext(8,6),mi=ext(12,10),ri=ext(16,14),pk=ext(20,18),curled=!ix&&!mi&&!ri&&!pk;
- const thumbUp=curled&&l[4].y<l[3].y&&l[4].y<l[5].y-s*.45;
- if(thumbUp)return'thumb';if(ix&&mi&&ri&&pk)return'open';if(curled)return'fist';if(ix&&!mi&&!ri&&!pk)return'point';return'other'}
-let last=-1,seen=0,hold=null,holdT=0,fired=false,cool=0,sx=innerWidth/2,sy=innerHeight/2;const cur=$('#cursor');
+function handInfo(l){const w=l[0],ext=(t,q)=>dist(l[t],w)>dist(l[q],w)*1.12;const n=[ext(8,6),ext(12,10),ext(16,14),ext(20,18)].filter(Boolean).length;
+ return{x:w.x,raised:w.y<0.65&&l[12].y<w.y-0.03,open:n>=3,fist:n<=1}}
+/* kanan = A, kiri = B, dua tangan = C, kepalan terangkat = D. Kamera tidak dicerminkan: tangan kanan pemain ada di sisi kiri gambar (x<0.5) */
+function decide(hs){const r=hs.filter(h=>h.raised&&(h.open||h.fist));if(!r.length)return null;
+ if(r.length>=2)return r.every(h=>h.fist)?'D':'C';const h=r[0];if(h.fist)return'D';return h.x<0.5?'A':'B'}
+let last=-1,seen=0,hold=null,holdT=0,fired=false,armed=true,lowT=0,cool=0;const cur=$('#cursor');
 function loop(){const v=$('#vid');if(hl&&v.readyState>=2&&v.currentTime!==last){last=v.currentTime;let r;try{r=hl.detectForVideo(v,performance.now())}catch(e){r=null}
-  const now=performance.now();if(r&&r.landmarks&&r.landmarks[0]){seen=now;const l=r.landmarks[0],g=classify(l);
-   if(g==='point'){const tx=(1-(l[8].x-.1)/.8)*innerWidth,ty=((l[8].y-.1)/.7)*innerHeight;sx+=(Math.min(Math.max(tx,0),innerWidth)-sx)*.45;sy+=(Math.min(Math.max(ty,0),innerHeight)-sy)*.45;
-     cur.style.left=sx+'px';cur.style.top=sy+'px';cur.style.display='block';cur.style.visibility='visible';
-     const el=document.elementFromPoint(sx,sy),t=el&&el.closest('.opt,.btn');hov(t&&!t.disabled?t:null)}
-   else if(g==='other'||!g){}
-   cur.style.display='block';gest(g,now)}
-  else if(now-seen>700){cur.style.display='none';hold=null}}
+  const now=performance.now();const hs=(r&&r.landmarks||[]).map(handInfo);gest(decide(hs),now,hs.length)}
  requestAnimationFrame(loop)}
-const NEED={thumb:450,open:1000,fist:800},LAB={thumb:'OK!',open:'MENU',fist:'JEDA',point:''};
-function gest(g,now){if(g!==hold){hold=g;holdT=now;fired=false}const need=NEED[g];cur.style.setProperty('--p',need?Math.min(100,(now-holdT)/need*100):0);$('#cl').textContent=LAB[g]||'';$('#cl').style.display=LAB[g]?'':'none';
- if(need&&!fired&&now-holdT>=need&&now>cool){fired=true;cool=now+1300;
-  if(g==='thumb'){if(S.paused)act('resume');else if(hovEl){const e=hovEl;hov(null);e.click()}else if(S.st==='play'){say('Arahkan telunjuk ke jawaban dulu, lalu acungkan jempol ya!')}else act('next')}
-  else if(g==='open'){act('menu')}else if(g==='fist'){if(S.paused)act('resume');else act('pause')}}}
+const HOLD=900;
+function gest(k,now,n){
+ if(!k){if(!lowT)lowT=now;if(now-lowT>500)armed=true;if(hold){hold=null;fired=false}cur.style.display='none';hov(null);return}
+ lowT=0;if(k!==hold){hold=k;holdT=now;fired=false}
+ const playing=S.st==='play'&&!S.paused&&!S.lock;const idx='ABCD'.indexOf(k);const opts=document.querySelectorAll('.opt');
+ const label=playing?(idx<opts.length?'Pilih '+k:'—'):(S.paused?'Lanjut':'Lanjut');
+ cur.style.display='block';cur.style.left='50%';cur.style.top='calc(100% - 120px)';cur.style.setProperty('--p',armed?Math.min(100,(now-holdT)/HOLD*100):0);$('#cl').textContent=armed?label:'turunkan tangan';
+ if(playing&&opts[idx])hov(opts[idx]);else hov(null);
+ if(armed&&!fired&&now-holdT>=HOLD&&now>cool){fired=true;armed=false;cool=now+1200;
+  if(S.paused)act('resume');else if(playing){if(idx<opts.length){const e=opts[idx];hov(null);e.click()}}else act('next')}}
 /* ---------- suara ---------- */
 function parseVoice(t){t=t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();if(!t)return null;
  if(/identitas|profil/.test(t))return['ident'];if(/tentang/.test(t))return['about'];if(/mulai/.test(t))return['start'];if(/(berhenti|stop|jeda|pause)/.test(t))return['pause'];if(/(lanjut|selanjutnya|next|terus)/.test(t))return['next'];if(/ulang/.test(t))return['repeat'];if(/(menu|kembali)/.test(t))return['menu'];
@@ -379,4 +379,4 @@ function initVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecog
  try{rec.start()}catch(e){}}
 /* ---------- mulai ---------- */
 hud();dress();refreshBar();screenIntro();updStatus();initMedia();
-</script></body></html
+</script></body></html>
