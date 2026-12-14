@@ -9,6 +9,7 @@
 html,body{margin:0;height:100%}
 body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);overflow-x:hidden;
 background:radial-gradient(circle at 15% 10%,#fff 0,transparent 35%),radial-gradient(circle at 90% 20%,#cfeaff 0,transparent 40%),linear-gradient(160deg,#ffd6ea 0%,#e6d6ff 50%,#c9e9ff 100%);background-attachment:fixed}
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}#scene svg{position:absolute;inset:0;width:100%;height:100%}.cl1{animation:drift 40s ease-in-out infinite alternate}.cl2{animation:drift 55s ease-in-out infinite alternate-reverse}@keyframes drift{to{transform:translateX(60px)}}
 #deco span{position:fixed;pointer-events:none;color:#fff;text-shadow:0 0 8px #fff,0 0 14px var(--lav2);animation:tw 3s ease-in-out infinite;z-index:0}
 @keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
 #game{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;padding:10px 12px 90px;max-width:1100px;margin:0 auto}
@@ -106,6 +107,15 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style></head>
 <body>
+<div id="scene" aria-hidden="true"><svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<g class="cl1"><g transform="translate(60 70) scale(1.3)" opacity="1"><path d="M10 50 Q-8 50 0 34 Q4 20 22 24 Q28 4 50 10 Q66 -4 82 14 Q104 12 104 32 Q116 40 108 50Z" fill="#fff"/><ellipse cx="40" cy="22" rx="14" ry="5" fill="#fff" opacity=".6"/></g><g transform="translate(640 40) scale(1.6)" opacity="0.9"><path d="M10 50 Q-8 50 0 34 Q4 20 22 24 Q28 4 50 10 Q66 -4 82 14 Q104 12 104 32 Q116 40 108 50Z" fill="#fff"/><ellipse cx="40" cy="22" rx="14" ry="5" fill="#fff" opacity=".6"/></g></g><g class="cl2"><g transform="translate(330 150) scale(1)" opacity="0.85"><path d="M10 50 Q-8 50 0 34 Q4 20 22 24 Q28 4 50 10 Q66 -4 82 14 Q104 12 104 32 Q116 40 108 50Z" fill="#fff"/><ellipse cx="40" cy="22" rx="14" ry="5" fill="#fff" opacity=".6"/></g><g transform="translate(840 190) scale(1.1)" opacity="0.8"><path d="M10 50 Q-8 50 0 34 Q4 20 22 24 Q28 4 50 10 Q66 -4 82 14 Q104 12 104 32 Q116 40 108 50Z" fill="#fff"/><ellipse cx="40" cy="22" rx="14" ry="5" fill="#fff" opacity=".6"/></g></g>
+<path transform="translate(250 60) scale(1.2)" d="M0-12 L3.5-4 L12-3.5 L5.5 2 L7.5 11 L0 6 L-7.5 11 L-5.5 2 L-12-3.5 L-3.5-4Z" fill="#ffe27a" stroke="#fff" stroke-width="1.5"/><path transform="translate(520 110) scale(1)" d="M0-12 L3.5-4 L12-3.5 L5.5 2 L7.5 11 L0 6 L-7.5 11 L-5.5 2 L-12-3.5 L-3.5-4Z" fill="#fff6a8" stroke="#fff" stroke-width="1.5"/><path transform="translate(930 90) scale(1.3)" d="M0-12 L3.5-4 L12-3.5 L5.5 2 L7.5 11 L0 6 L-7.5 11 L-5.5 2 L-12-3.5 L-3.5-4Z" fill="#ffe27a" stroke="#fff" stroke-width="1.5"/><path transform="translate(120 200) scale(0.9)" d="M0-12 L3.5-4 L12-3.5 L5.5 2 L7.5 11 L0 6 L-7.5 11 L-5.5 2 L-12-3.5 L-3.5-4Z" fill="#ffd6ea" stroke="#fff" stroke-width="1.5"/><path transform="translate(760 260) scale(1)" d="M0-12 L3.5-4 L12-3.5 L5.5 2 L7.5 11 L0 6 L-7.5 11 L-5.5 2 L-12-3.5 L-3.5-4Z" fill="#fff6a8" stroke="#fff" stroke-width="1.5"/>
+<path d="M0 520 Q140 430 300 500 T620 490 T1000 480 V700 H0Z" fill="#ffc2e0"/>
+<path d="M0 580 Q200 500 400 570 T800 560 T1000 540 V700 H0Z" fill="#d9c8ff"/>
+<g transform="translate(110 440) scale(1)"><rect x="-3" y="0" width="6" height="90" rx="3" fill="#fff"/><circle cx="0" cy="0" r="28" fill="#ff9ccb" stroke="#fff" stroke-width="4"/><path d="M0 0 m0-20 a20 20 0 1 1 -14 6 M0-10 a10 10 0 1 1 -7 3" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><ellipse cx="-10" cy="-12" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-35 -10 -12)"/></g><g transform="translate(880 430) scale(1.15)"><rect x="-3" y="0" width="6" height="90" rx="3" fill="#fff"/><circle cx="0" cy="0" r="28" fill="#a9dcff" stroke="#fff" stroke-width="4"/><path d="M0 0 m0-20 a20 20 0 1 1 -14 6 M0-10 a10 10 0 1 1 -7 3" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><ellipse cx="-10" cy="-12" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-35 -10 -12)"/></g><g transform="translate(300 480) scale(0.7)"><rect x="-3" y="0" width="6" height="90" rx="3" fill="#fff"/><circle cx="0" cy="0" r="28" fill="#d4c1ff" stroke="#fff" stroke-width="4"/><path d="M0 0 m0-20 a20 20 0 1 1 -14 6 M0-10 a10 10 0 1 1 -7 3" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><ellipse cx="-10" cy="-12" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-35 -10 -12)"/></g><g transform="translate(690 470) scale(0.75)"><rect x="-3" y="0" width="6" height="90" rx="3" fill="#fff"/><circle cx="0" cy="0" r="28" fill="#ffe0a8" stroke="#fff" stroke-width="4"/><path d="M0 0 m0-20 a20 20 0 1 1 -14 6 M0-10 a10 10 0 1 1 -7 3" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><ellipse cx="-10" cy="-12" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-35 -10 -12)"/></g>
+<path d="M0 640 Q250 580 500 635 T1000 620 V700 H0Z" fill="#bfe6ff"/>
+<g fill="#fff" opacity=".9"><circle cx="90" cy="660" r="6"/><circle cx="340" cy="650" r="5"/><circle cx="560" cy="668" r="6"/><circle cx="800" cy="652" r="5"/><circle cx="940" cy="672" r="6"/></g>
+<g><circle cx="200" cy="672" r="9" fill="#ff9ccb"/><circle cx="450" cy="660" r="8" fill="#d4c1ff"/><circle cx="700" cy="676" r="9" fill="#ffe27a"/></g></svg></div>
 <div id="deco"></div>
 <div id="game">
 <header><div class="logo">ACCOUNTING CUTIE</div>
@@ -369,4 +379,4 @@ function initVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecog
  try{rec.start()}catch(e){}}
 /* ---------- mulai ---------- */
 hud();dress();refreshBar();screenIntro();updStatus();initMedia();
-</script></body></html>
+</script></body></html
